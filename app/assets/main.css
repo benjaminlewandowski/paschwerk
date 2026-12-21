@@ -1,0 +1,43 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ground: #e9ebe8;
+  --color-panel: #f8f9f7;
+  --color-ink: #161a18;
+  --color-muted: #59615c;
+  --color-line: #c3c9c4;
+  --color-signal: #c2380a;
+}
+
+@layer base {
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-ground: #131614;
+      --color-panel: #1e2320;
+      --color-ink: #eef1ee;
+      --color-muted: #a0aaa3;
+      --color-line: #3a423d;
+      --color-signal: #ff8a5c;
+    }
+  }
+  :root {
+    color-scheme: light dark;
+  }
+  body {
+    @apply bg-ground text-ink antialiased;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-signal);
+    outline-offset: 2px;
+  }
+}
+
+@utility btn {
+  @apply min-h-14 rounded-sm bg-ink px-5 text-lg font-semibold text-ground disabled:opacity-40;
+}
+
+@utility field {
+  @apply h-12 w-full min-w-0 rounded-sm border border-line bg-panel px-3 text-base select-text placeholder:text-muted;
+}
